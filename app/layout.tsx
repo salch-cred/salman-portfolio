@@ -8,9 +8,9 @@ const mono = IBM_Plex_Mono({ weight: ['400', '500'], subsets: ['latin'], variabl
 const sans = IBM_Plex_Sans({ weight: ['400', '500', '600'], subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'Mahammad Salman, AI/ML Engineer & Full-Stack Developer',
+  title: 'Mahammad Salman, AI/ML Engineer & AI Security Engineer',
   description:
-    'Agent infrastructure, settlement rails and reliability work. Upstream contributor to Hermes Agent. Builder of PayMate and MediVault.',
+    'AI/ML and AI security engineer building agent permissions, payment APIs and reliable runtimes. Upstream contributor to Hermes Agent. Builder of PayMate and MediVault.',
 };
 
 export const viewport: Viewport = { themeColor: '#f6f6f2' };

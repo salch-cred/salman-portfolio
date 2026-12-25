@@ -1,16 +1,19 @@
 // One source for the /resume page and the PDF. Single column, standard headings, plain text.
+// GitHub contribution graph, not the filtered main-branch ledger.
+import PROFILE_STATS from '../data/profile.json' with { type: 'json' };
+export { PROFILE_STATS };
+export const commitTotal = PROFILE_STATS.agent + PROFILE_STATS.official + PROFILE_STATS.labs;
 export const RESUME = {
   name: 'Mahammad Salman',
-  title: 'AI/ML Engineer | Full-Stack Developer',
+  title: 'AI/ML Engineer | AI Security Engineer | Agent Infrastructure',
   contact: [
     'Mangaluru, India',
     'salmanchamumu@gmail.com',
     'github.com/salch-cred',
-    'x.com/salmanch_',
-    'paymateagent.xyz',
+    'salch.is-a.dev',
   ],
   summary:
-    'AI/ML and full-stack engineer building agent infrastructure: settlement rails, permission layers and reliability work for long-running systems. Upstream contributor to Nous Research Hermes Agent across the gateway, tool execution, state and desktop layers. MCA candidate in AI/ML Engineering and Data Science. Ships Python and TypeScript systems from model integration to production deployment.',
+    `AI/ML and AI security engineer building LLM applications and access controls for AI agents. Credited with ${commitTotal} commit contributions and ${PROFILE_STATS.merged} merged pull requests across three Nous Research repositories as of ${PROFILE_STATS.asOf}.`,
   skills: [
     ['Languages', 'Python, TypeScript, JavaScript, SQL, Solidity, Move, Rust, Bash'],
     [
@@ -23,7 +26,7 @@ export const RESUME = {
       'Data and Cloud',
       'PostgreSQL, Redis, SQLite, MongoDB, pgvector, ClickHouse, Docker, GitHub Actions, Vercel, Cloudflare Workers, Linux, Terraform',
     ],
-    ['Web3', 'Hardhat, Foundry, viem, wagmi, EVM, ERC-8004, ERC-7857'],
+    ['AI Security', 'Agent permissions, access control, command authorization, replay protection'],
     ['Testing', 'Pytest, Vitest, Playwright'],
   ],
   experience: [
@@ -32,11 +35,11 @@ export const RESUME = {
       org: 'Nous Research, Hermes Agent',
       meta: 'Remote | Jul 2026 - Present',
       bullets: [
-        '{commits} commit credits on the main branch of Hermes Agent (260k+ GitHub stars): {authored} authored and {coAuthored} co-authored, plus {merged} merged pull requests across Hermes Agent and its plugin repositories.',
-        'Hardened gateway lifecycle in Python: durable startup-failure stamps, unprovable-ownership handling for restart loops, and liveness probe diagnostics.',
-        'Bounded tool availability probes so a wedged check cannot hang an agent turn, and scoped git force-push approval patterns to the command segment.',
-        'Improved SQLite state and cron reliability, including stable tool identity for display rows and failure stamps that keep healed runs visible.',
-        'Published 10 standalone Hermes skills for monitoring and digests, covering TLS expiry, disk, public IP, releases and system vitals.',
+        `GitHub credits: ${PROFILE_STATS.agent} in Hermes Agent, ${PROFILE_STATS.official} in Official Plugins and ${PROFILE_STATS.labs} in Labs Plugins, including co-authored work.`,
+        'Added an opt-in Matrix policy that limits command approvals to designated accounts so unlisted bots cannot authorize actions with automated reactions.',
+        'Capped Python tool checks at 10 seconds to keep a stalled tool from blocking the first agent request.',
+        'Extended QQBot message deduplication from 5 minutes to 24 hours. Persisted message IDs across restarts in QQBot and Weixin to prevent duplicate replies.',
+        'Published 10 monitoring and digest skills covering TLS expiry, disk usage, public IP changes and releases.',
       ],
     },
   ],
@@ -62,9 +65,9 @@ export const RESUME = {
       ],
     },
     {
-      name: 'Cat Wallet',
-      tech: 'Next.js, TypeScript, Solidity, Hardhat',
-      bullets: ['Built a Telegram-native wallet with onboarding, swaps, staking and payments, including the contracts and liquidity pools behind it.'],
+      name: 'MooveGate',
+      tech: 'Python, TypeScript, Model Context Protocol',
+      bullets: ['Built an MCP server and payment gateway for transactions between AI agents.'],
     },
     {
       name: 'Client Systems',
@@ -87,11 +90,3 @@ export const RESUME = {
     },
   ],
 };
-
-type Totals = { commits: number; authored: number; coAuthored: number; merged: number; pluginsMerged: number };
-
-/** Fills the {placeholders} with the GitHub totals, so the numbers refresh with the daily data. */
-export function resumeWith(t: Totals): typeof RESUME {
-  const values: Record<string, number> = { ...t, merged: t.merged + t.pluginsMerged };
-  return JSON.parse(JSON.stringify(RESUME).replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m)));
-}

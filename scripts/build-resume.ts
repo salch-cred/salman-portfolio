@@ -1,9 +1,7 @@
 // Builds the ATS resume PDF from lib/resume.ts: one column, no tables, no images, real text.
-import { createWriteStream, readFileSync } from 'node:fs';
+import { createWriteStream } from 'node:fs';
 import PDFDocument from 'pdfkit';
-import { resumeWith } from '../lib/resume.ts';
-
-const R = resumeWith(JSON.parse(readFileSync('data/snapshot.json', 'utf8')).totals);
+import { RESUME as R } from '../lib/resume.ts';
 
 const dir = 'node_modules/@fontsource/ibm-plex-sans/files';
 const REG = `${dir}/ibm-plex-sans-latin-400-normal.woff`;
@@ -18,8 +16,8 @@ const doc = new PDFDocument({
   info: {
     Title: 'Mahammad Salman Resume',
     Author: 'Mahammad Salman',
-    Subject: 'AI/ML Engineer and Full-Stack Developer',
-    Keywords: 'AI/ML Engineer, Machine Learning, Python, TypeScript, Full-Stack Developer, AI Agents, LLM, RAG',
+    Subject: 'AI/ML Engineer and AI Security Engineer',
+    Keywords: 'AI/ML Engineer, Machine Learning, Python, TypeScript, AI Security Engineer, AI Agents, LLM, RAG',
   },
 });
 doc.pipe(createWriteStream('public/Mahammad-Salman-Resume.pdf'));
@@ -43,7 +41,14 @@ function bullets(list: string[]) {
 doc.font('bold').fontSize(21).fillColor(INK).text(R.name);
 doc.font('reg').fontSize(10.5).text(R.title);
 doc.moveDown(0.1);
-doc.fontSize(9).fillColor(SOFT).text(R.contact.join('  |  '));
+doc.fontSize(9).fillColor(SOFT);
+const contact = R.contact.join('  |  ');
+const contactY = doc.y;
+doc.text(contact);
+for (const item of R.contact.slice(1)) {
+  const x = M + doc.widthOfString(contact.slice(0, contact.indexOf(item)));
+  doc.link(x, contactY, doc.widthOfString(item), doc.currentLineHeight(), item.includes('@') ? `mailto:${item}` : `https://${item}`);
+}
 
 heading('Summary');
 doc.font('reg').fontSize(9.4).fillColor(INK).text(R.summary, { lineGap: 0.8 });

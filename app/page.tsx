@@ -17,11 +17,12 @@ import DownloadResume from '@/components/DownloadResume';
 import Flow from '@/components/Flow';
 import Deco from '@/components/Deco';
 import { getGitHub } from '@/lib/github';
+import { PROFILE_STATS, commitTotal } from '@/lib/resume';
 import { EDUCATION, PERSON, STACK } from '@/lib/profile';
 
 export const revalidate = 3600;
 
-const TAPE = ['Agent infrastructure', 'Settlement rails', 'Permission layers', 'Hermes Agent', 'Robotics basics', 'Reliability work'];
+const TAPE = ['Agent infrastructure', 'Settlement rails', 'AI security', 'Hermes Agent', 'Robotics basics', 'Reliability work'];
 
 function Tape({ alt }: { alt?: boolean }) {
   return (
@@ -51,7 +52,7 @@ export default async function Home() {
 
   return (
     <>
-      <Boot total={last.total} commits={gh.totals.commits} rank={gh.rank?.place ?? null} tiles={tiles} />
+      <Boot total={last.total} commits={PROFILE_STATS.agent} rank={gh.rank?.place ?? null} tiles={tiles} />
       <Flow />
 
       <nav className="nav">
@@ -70,8 +71,7 @@ export default async function Home() {
       <main id="top">
         <section className="hero">
           <p className="hero-l">
-            I build the machinery under agents: settlement rails, permission layers, and the parts that
-            have to hold when nobody is watching.
+            I build AI agents and the safeguards around them: who can approve a command, how payments are verified, and what happens when a tool fails.
           </p>
           <p className="hero-r">
             Currently MCA in AI/ML &amp; Data Science
@@ -98,7 +98,7 @@ export default async function Home() {
             </text>
             <path d="M48 53l11 7-11 7M63 69h11" />
           </svg>
-          <Lanyard barcode={barcode} commits={gh.totals.commits} />
+          <Lanyard barcode={barcode} commits={PROFILE_STATS.agent} />
           <p className="hero-hint">drag the card. click to flip it.</p>
         </section>
 
@@ -120,8 +120,12 @@ export default async function Home() {
           <Fig n={4} label="Hermes Agent credits" />
           <Deco name="keycap" />
           <h2 className="sec-title">
-            Credited in <em>Hermes Agent.</em>
+            My work on <em>Hermes Agent.</em>
           </h2>
+          <p style={{ maxWidth: '68ch', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+            <strong>{commitTotal} commit contributions</strong> across Hermes Agent ({PROFILE_STATS.agent}), Official Plugins ({PROFILE_STATS.official}) and Labs Plugins ({PROFILE_STATS.labs}), with {PROFILE_STATS.merged} merged pull requests as of {PROFILE_STATS.asOf}.
+            {' '}The ledger below shows selected main-branch credits and merged pull requests.
+          </p>
           <Ledger data={gh} />
         </section>
 
@@ -178,8 +182,7 @@ export default async function Home() {
       <footer className="foot">
         <Deco name="server" />
         <p className="foot-lead">
-          Open to work on agent infrastructure, settlement and adjudication, and hard reliability
-          problems in long-running systems.
+          Open to AI/ML, AI security and agent infrastructure roles.
         </p>
         <div className="foot-links">
           <a href={`mailto:${PERSON.email}`}>

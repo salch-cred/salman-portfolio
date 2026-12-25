@@ -1,7 +1,7 @@
 export const PERSON = {
   name: 'Mahammad Salman',
   short: 'Salman',
-  role: 'AI/ML Engineer & Full-Stack Developer',
+  role: 'AI/ML Engineer & AI Security Engineer',
   location: 'Mangaluru, India',
   email: 'salmanchamumu@gmail.com',
   github: 'https://github.com/salch-cred',
@@ -62,11 +62,12 @@ export const CASES: CaseFile[] = [
     id: 'hermes',
     name: 'Hermes Agent',
     tag: 'Upstream contributor',
-    line: 'Failure modes in a long-running agent runtime.',
-    body: 'I work where agents break when nobody is watching: a gateway that will not release a stale PID, a wedged availability probe that hangs a turn, a WAL generation unlinked by a short-lived reader. Surfaces touched include the TUI, gateway lifecycle, tool execution, cron, SQLite state, desktop runtimes and channel adapters.',
+    line: 'Who can approve an agent’s next action?',
+    body: 'In a shared Matrix room, an automatic reaction from a bot could approve a command. I added an optional policy that accepts approvals only from designated accounts. I also capped tool checks at 10 seconds so a stalled tool cannot block the first request.',
     flow: ['Reproduce the failure', 'Write the failing test', 'Patch the lifecycle', 'Upstream the fix'],
     stack: ['Python', 'SQLite', 'MCP', 'ACP', 'TypeScript'],
     links: [
+      { label: 'Approval policy', href: 'https://github.com/NousResearch/hermes-agent/pull/157073' },
       { label: 'Repository', href: 'https://github.com/NousResearch/hermes-agent' },
       { label: 'See the ledger', href: '#ledger' },
     ],
@@ -138,6 +139,7 @@ export const SCRAPS = [
 export const STACK: [string, string][] = [
   ['Languages', 'TypeScript, Python, Solidity, Move, Rust, SQL, Bash'],
   ['AI / ML', 'PyTorch, TensorFlow, scikit-learn, pandas, NumPy, Hugging Face, RAG, LlamaIndex, evals'],
+  ['AI security', 'Agent permissions, command authorization, access control, replay protection'],
   ['Agents', 'MCP, ACP, x402, tool calling, memory stores, sandboxes, subagents'],
   ['Frontend', 'React, Next.js, Vite, Tailwind, Framer Motion, Three.js, Zustand'],
   ['Backend', 'Node, Fastify, Express, FastAPI, Flask, GraphQL, tRPC, WebSockets, Prisma, Drizzle'],

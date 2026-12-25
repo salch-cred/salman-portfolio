@@ -2,13 +2,11 @@ import type { Metadata } from 'next';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 import DownloadResume from '@/components/DownloadResume';
-import { resumeWith } from '@/lib/resume';
-import snapshot from '@/data/snapshot.json';
+import { RESUME as r } from '@/lib/resume';
 
 export const metadata: Metadata = { title: 'Resume, Mahammad Salman' };
 
 export default function ResumePage() {
-  const r = resumeWith(snapshot.totals);
   return (
     <main className="cv-wrap">
       <div className="cv-bar">
@@ -22,7 +20,7 @@ export default function ResumePage() {
       <article className="cv">
         <h1>{r.name}</h1>
         <p className="cv-title">{r.title}</p>
-        <p className="cv-contact">{r.contact.join('  |  ')}</p>
+        <p className="cv-contact">{r.contact.map((item, i) => <span key={item}>{i > 0 && ' | '}{i === 0 ? item : <a href={item.includes('@') ? `mailto:${item}` : `https://${item}`}>{item}</a>}</span>)}</p>
 
         <h2>Summary</h2>
         <p>{r.summary}</p>

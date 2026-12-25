@@ -172,11 +172,11 @@ export default function Heatmap({ years, fetchedAt }: { years: Year[]; fetchedAt
       <dl className="heat-stats">
         <div>
           <dt>Longest streak</dt>
-          <dd>{s.best} days</dd>
+          <dd>{s.best} {s.best === 1 ? 'day' : 'days'}</dd>
         </div>
         <div>
           <dt>Current streak</dt>
-          <dd>{s.current} days</dd>
+          <dd>{s.current} {s.current === 1 ? 'day' : 'days'}</dd>
         </div>
         <div>
           <dt>Active days</dt>

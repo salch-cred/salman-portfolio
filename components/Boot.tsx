@@ -95,7 +95,7 @@ export default function Boot({ total, commits, rank, tiles }: { total: number; c
       { text: 'salman-os 26.11 on tty1', kind: 'dim' },
       { text: 'memory ............................ ok', kind: 'ok' },
       { text: `syncing github .................... ${total.toLocaleString('en-US')} contributions`, kind: 'ok' },
-      { text: `reading hermes agent .............. ${commits} commits on main`, kind: 'ok' },
+      { text: `reading hermes agent .............. ${commits} commit credits`, kind: 'ok' },
       ...(rank ? [{ text: `contributor rank .................. #${rank}`, kind: 'ok' as const }] : []),
       { text: 'printing id card .................. ok', kind: 'ok' },
       { text: 'type "help", or press enter to open', kind: 'dim' },

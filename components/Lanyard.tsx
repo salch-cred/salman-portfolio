@@ -5,7 +5,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { GitCommitIcon, GitPullRequestIcon } from '@hugeicons/core-free-icons';
 import { PERSON } from '@/lib/profile';
 
-const STRAP = 'MAHAMMAD SALMAN  ///  AI/ML ENGINEER  ///  FULL-STACK DEVELOPER  ///  '.repeat(4);
+const STRAP = 'MAHAMMAD SALMAN  ///  AI/ML ENGINEER  ///  AI SECURITY ENGINEER  ///  '.repeat(4);
 
 type P = { x: number; y: number; px: number; py: number };
 
@@ -244,7 +244,7 @@ export default function Lanyard({ barcode, commits }: { barcode: number[]; commi
                 </p>
                 <p className="paper-role">{PERSON.role}</p>
                 <p className="paper-org">
-                  Developer at <b>@NousResearch</b>
+                  Contributor to <b>Hermes Agent</b>
                 </p>
                 <dl>
                   <dt>Currently</dt>
@@ -276,7 +276,7 @@ export default function Lanyard({ barcode, commits }: { barcode: number[]; commi
                     <i key={i} style={{ height: `${Math.max(5, Math.sqrt(c / peak) * 100)}%` }} />
                   ))}
                 </div>
-                <p className="back-count">{commits} commits on Hermes Agent main</p>
+                <p className="back-count">{commits} Hermes Agent commit credits</p>
                 <ul>
                   <li>{PERSON.location}</li>
                   <li>{PERSON.email}</li>
