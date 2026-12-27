@@ -72,6 +72,9 @@ R.projects.forEach((p, i) => {
   if (i) doc.moveDown(0.22);
   doc.font('bold').fontSize(9.8).fillColor(INK).text(p.name, { continued: true });
   doc.font('reg').fontSize(9).fillColor(SOFT).text(`  |  ${p.tech}`);
+  if (p.url) {
+    doc.font('reg').fontSize(9).fillColor(SOFT).text(p.url.replace('https://', ''), { link: p.url, underline: true });
+  }
   bullets(p.bullets);
 });
 

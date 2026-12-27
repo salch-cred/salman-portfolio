@@ -15,7 +15,7 @@ export const RESUME = {
   summary:
     `AI/ML and AI security engineer building LLM applications and access controls for AI agents. Credited with ${commitTotal} commit contributions and ${PROFILE_STATS.merged} merged pull requests across three Nous Research repositories as of ${PROFILE_STATS.asOf}.`,
   skills: [
-    ['Languages', 'Python, TypeScript, JavaScript, SQL, Solidity, Move, Rust, Bash'],
+    ['Languages', 'Python, TypeScript, Go, JavaScript, SQL, Solidity, Move, Rust, Bash'],
     [
       'AI and Machine Learning',
       'PyTorch, TensorFlow, scikit-learn, pandas, NumPy, Hugging Face, LlamaIndex, RAG, LLM evaluation, feature engineering, data analysis',
@@ -44,6 +44,14 @@ export const RESUME = {
     },
   ],
   projects: [
+    {
+      name: 'RouteBase',
+      url: 'https://github.com/salch-cred/vayu-router',
+      tech: 'Go, React, TypeScript, Vercel',
+      bullets: [
+        'Built an OpenAI-compatible gateway that routes prompts by task and estimated cost, retries across LLM providers and reports the routing decision in each response.',
+      ],
+    },
     {
       name: 'PayMate',
       tech: 'Next.js, TypeScript, Solidity, x402, PostgreSQL, Mistral',

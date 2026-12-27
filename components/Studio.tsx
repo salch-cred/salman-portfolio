@@ -145,7 +145,7 @@ function ObjectArt({ i }: { i: number }) {
 
 export default function Studio() {
   const [item, setItem] = useState(0);
-  const [project, setProject] = useState(1);
+  const [project, setProject] = useState(0);
   const [step, setStep] = useState(0);
   const file = CASES[project];
   return (

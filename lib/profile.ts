@@ -45,6 +45,20 @@ const gh = (r: string) => `${PERSON.github}/${r}`;
 
 export const CASES: CaseFile[] = [
   {
+    id: 'routebase',
+    name: 'RouteBase',
+    tag: 'AI infrastructure',
+    line: 'One API for multiple LLM providers.',
+    body: 'I built a Go gateway so apps can switch models without changing their OpenAI client. Its smart route uses keyword rules to distinguish India-specific, coding and general prompts. If the estimated cost exceeds a caller’s rupee budget, the gateway selects a free-tier model. Each response reports why the route was chosen and whether a fallback was used.',
+    flow: ['Classify the prompt', 'Check the estimated cost', 'Try eligible providers in order', 'Return the reply and routing receipt'],
+    stack: ['Go', 'React', 'TypeScript', 'Vite', 'Vercel'],
+    links: [
+      { label: 'Live', href: 'https://vayu-router.vercel.app' },
+      { label: 'Source', href: gh('vayu-router') },
+      { label: 'API docs', href: gh('vayu-router/blob/master/DOCS.md') },
+    ],
+  },
+  {
     id: 'paymate',
     name: 'PayMate',
     tag: 'Live on GOAT mainnet',
@@ -137,7 +151,7 @@ export const SCRAPS = [
 ];
 
 export const STACK: [string, string][] = [
-  ['Languages', 'TypeScript, Python, Solidity, Move, Rust, SQL, Bash'],
+  ['Languages', 'TypeScript, Python, Go, Solidity, Move, Rust, SQL, Bash'],
   ['AI / ML', 'PyTorch, TensorFlow, scikit-learn, pandas, NumPy, Hugging Face, RAG, LlamaIndex, evals'],
   ['AI security', 'Agent permissions, command authorization, access control, replay protection'],
   ['Agents', 'MCP, ACP, x402, tool calling, memory stores, sandboxes, subagents'],

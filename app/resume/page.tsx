@@ -52,7 +52,7 @@ export default function ResumePage() {
         <h2>Projects</h2>
         {r.projects.map((p) => (
           <section key={p.name}>
-            <h3>{p.name}</h3>
+            <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
             <p className="cv-meta">{p.tech}</p>
             <ul>
               {p.bullets.map((b) => (
