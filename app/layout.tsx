@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Gloock, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import { DEFAULT_PALETTE, paletteCss } from '@/lib/palettes';
 import './globals.css';
+import './studio.css';
 
 const display = Gloock({ weight: '400', subsets: ['latin'], variable: '--font-display' });
 const mono = IBM_Plex_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-mono' });

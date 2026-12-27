@@ -5,6 +5,7 @@ import {
   Mail01Icon,
   NewTwitterIcon,
 } from '@hugeicons/core-free-icons';
+import Studio, { Light, Recruiter } from '@/components/Studio';
 import Coast from '@/components/Coast';
 import Boot from '@/components/Boot';
 import Lanyard from '@/components/Lanyard';
@@ -56,6 +57,11 @@ export default async function Home() {
     <>
       <Boot total={last.total} commits={PROFILE_STATS.agent} rank={gh.rank?.place ?? null} tiles={tiles} />
       <Flow />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Person', name: PERSON.name,
+        jobTitle: PERSON.role, url: 'https://salch.is-a.dev', sameAs: [PERSON.github, PERSON.x],
+        knowsAbout: ['AI security', 'Machine learning', 'Agent infrastructure'],
+      }).replace(/</g, '\\u003c') }} />
 
       <nav className="nav">
         <a href="#top" className="nav-prompt">
@@ -63,15 +69,18 @@ export default async function Home() {
           <b className="caret" />
         </a>
         <div className="nav-links">
+          <a href="#studio">desk</a>
           <a href="#work">work</a>
           <a href="#record">record</a>
           <a href="#credits">credits</a>
           <a href="/resume">resume</a>
+          <Recruiter />
         </div>
       </nav>
 
       <main id="top">
         <section className="hero">
+          <Light />
           <div className="solar" aria-hidden="true" />
           <Coast />
           <a className="signal-log" href="#record" aria-label="View GitHub contribution record">
@@ -115,6 +124,7 @@ export default async function Home() {
         </section>
 
         <Tape />
+        <Studio />
 
         <section id="work" className="sec">
           <Fig n={2} label="Case files" />

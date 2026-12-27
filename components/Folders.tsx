@@ -1,12 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 import { CASES } from '@/lib/profile';
 
 export default function Folders() {
   const [open, setOpen] = useState(0);
+  useEffect(() => {
+    const select = (event: Event) => {
+      const index = (event as CustomEvent<number>).detail;
+      if (Number.isInteger(index) && CASES[index]) setOpen(index);
+    };
+    window.addEventListener('open-case', select);
+    return () => window.removeEventListener('open-case', select);
+  }, []);
 
   return (
     <div className="drawer rise">
@@ -32,7 +40,7 @@ export default function Folders() {
                 <span>{c.name}</span>
                 <em>{c.line}</em>
               </button>
-              <div className="folder-fold" id={`case-${c.id}`}>
+              <div className="folder-fold" inert={!on} id={`case-${c.id}`}>
                 <div className="folder-in">
                   <div className="folder-copy">
                     <p>{c.body}</p>
