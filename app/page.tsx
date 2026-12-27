@@ -5,6 +5,7 @@ import {
   Mail01Icon,
   NewTwitterIcon,
 } from '@hugeicons/core-free-icons';
+import Coast from '@/components/Coast';
 import Boot from '@/components/Boot';
 import Lanyard from '@/components/Lanyard';
 import Heatmap from '@/components/Heatmap';
@@ -47,6 +48,7 @@ export default async function Home() {
   const gh = await getGitHub();
   const last = gh.years[0];
   const barcode = last.days.slice(-72).map((d) => d.c);
+  const peak = Math.max(1, ...barcode);
   // The intro's closing wipe is built from the last 180 days of real activity.
   const tiles = last.days.slice(-180).map((d) => (!d.c ? 1 : d.c < 4 ? 2 : d.c < 12 ? 3 : 4));
 
@@ -70,15 +72,25 @@ export default async function Home() {
 
       <main id="top">
         <section className="hero">
+          <div className="solar" aria-hidden="true" />
+          <Coast />
+          <a className="signal-log" href="#record" aria-label="View GitHub contribution record">
+            <span>GitHub · last {barcode.length} days ↘</span>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              {barcode.map((count, i) => {
+                const height = 2 + 46 * Math.sqrt(count / peak);
+                return <rect key={i} x={4 * i} y={48 - height} width="2.5" height={height} />;
+              })}
+            </svg>
+          </a>
           <p className="hero-l">
-            I build AI agents and the safeguards around them: who can approve a command, how payments are verified, and what happens when a tool fails.
+            <strong>AI/ML + AI Security</strong>
+            I build AI agents and test what happens when tools fail, payments repeat, or permissions change.
+            <a className="hero-contact" href={`mailto:${PERSON.email}`}>Available part-time ↗</a>
           </p>
           <p className="hero-r">
-            Currently MCA in AI/ML &amp; Data Science
-            <br />
-            @ Yenepoya University
-            <br />
-            Studying robotics basics
+            <strong>Mangaluru, India</strong>
+            MCA in AI/ML &amp; Data Science<br />Yenepoya University
           </p>
           <h1 className="hero-name" aria-label={PERSON.name}>
             {'Salman'.split('').map((ch, i) => (
@@ -99,7 +111,7 @@ export default async function Home() {
             <path d="M48 53l11 7-11 7M63 69h11" />
           </svg>
           <Lanyard barcode={barcode} commits={PROFILE_STATS.agent} />
-          <p className="hero-hint">drag the card. click to flip it.</p>
+          <p className="hero-hint">↖ Drag or flip my ID</p>
         </section>
 
         <Tape />
@@ -107,7 +119,7 @@ export default async function Home() {
         <section id="work" className="sec">
           <Fig n={2} label="Case files" />
           <Deco name="floppy" />
-          <h2 className="sec-title">Six files worth opening.</h2>
+          <h2 className="sec-title">Selected <em>projects.</em></h2>
           <Folders />
         </section>
 
@@ -134,7 +146,7 @@ export default async function Home() {
         <section id="bench" className="sec">
           <Fig n={5} label="Workbench" />
           <Deco name="mug" />
-          <h2 className="sec-title">Smaller builds, pinned up.</h2>
+          <h2 className="sec-title">On the <em>workbench.</em></h2>
           <Pinboard />
         </section>
 
@@ -180,9 +192,10 @@ export default async function Home() {
       </main>
 
       <footer className="foot">
+        <a href="#top" className="postmark">Mangaluru · IN &nbsp; / &nbsp; Back to top ↑</a>
         <Deco name="server" />
         <p className="foot-lead">
-          Open to AI/ML, AI security and agent infrastructure roles.
+          Have a project in mind? I’m available for remote, part-time AI engineering and security work.
         </p>
         <div className="foot-links">
           <a href={`mailto:${PERSON.email}`}>
